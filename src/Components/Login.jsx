@@ -1,18 +1,39 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { Button } from 'react-bootstrap'
+import axios from 'axios'
+import { toast } from 'react-toastify';
 
 const Login = () => {
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState("");
+  const handleLogin = async(e) => {
+    e.preventDefault();
+    let userData = { email, password };
+    try {
+      const res =await axios.post("https://reqres.in/api/login", userData,{
+      headers:{
+        "Content-Type": "application/json",
+        "x-api-key": "reqres-free-v1"
+      }
+      });
+      console.log(res.data.token);
+      toast.success("Login successful");
+    } catch (error) {
+      console.log(error)
+      toast.error(error?.response?.data?.error || "Login failed");
+    }
+  }
   return (
     <div>
-      <div className="container" style={{textAlign: "center", marginTop: "50px", backgroundColor: "#adb9c5ff",
-         height: "300px", padding: "20px", width: "500px", borderRadius: "10px"}}>
-        <input type="email" placeholder="Email" style={{width:"80%",height:"40px",margin:"20px",borderRadius: "10px",border:"none"}}/>
-        <br />
-        <input type="password" placeholder="Password" style={{width:"80%",height:"40px",borderRadius: "10px",border:"none"}}/>
-        <br />
-        <Button variant="primary" style={{width:"50%",height:"40px", margin:"20px",borderRadius: "10px"}}>Login</Button>
-      </div>
-
+      <form action="" onSubmit={handleLogin}>
+        <div className="container-login">
+          <input className='email' type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email" />{" "}
+          <br />
+          <input className='password' type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Password" />{" "}
+          <br />
+          <Button type="submit" className='btn btn-primary'>Login</Button>
+        </div>
+      </form>
 
     </div>
   )

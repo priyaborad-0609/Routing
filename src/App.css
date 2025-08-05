@@ -69,3 +69,37 @@
   font-size: 18px;
   border: none;
 }
+
+/* Login CSS */
+.container-login 
+{
+  text-Align:center;
+  background-Color:#ECECEC;
+  height:300px;
+  padding:20px;
+  width:600px;
+  border-Radius:10px;
+  margin: auto;
+  margin-top: 100px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.9);
+}
+.email 
+{
+  width:50%;
+  height:40px;
+  margin:20px;
+  border:none;
+}
+.password 
+{
+  width:50%;
+  height:40px;
+  border:none;
+}
+.btn 
+{
+  width:30%; 
+  height:40px;
+  margin:20px;
+  border-Radius:10px;
+}
