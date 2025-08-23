@@ -1,15 +1,18 @@
-import React from 'react'
+import React, { useContext } from 'react'
 import { Navigate } from 'react-router-dom';
+import AuthContext from '../context/AuthContext';
 
 const Privateroute = ({children}) => {
     
-    const isAuth = "";
+    const {token} =useContext(AuthContext)
 
-    if(!isAuth) {
-        return <Navigate to="/Login" />
+    if(!token) {
+        return <Navigate to={"/Login" }></Navigate>
     }else{
         return children;
     }
 };
 
 export default Privateroute
+
+

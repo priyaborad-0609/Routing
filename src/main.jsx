@@ -3,14 +3,14 @@ import App from './App.jsx'
 import { BrowserRouter } from 'react-router-dom'
 import 'bootstrap/dist/css/bootstrap.min.css';
 import { ToastContainer } from 'react-toastify';
-// import { AuthContextProvider } from './context/AuthContext.jsx';
+import { AuthContextProvider } from "./context/AuthContext.jsx"
 
 createRoot(document.getElementById('root')).render(
-  // <AuthContextProvider>
-  <BrowserRouter>
-  <ToastContainer />
-    <App />
-  </BrowserRouter>
-  // </AuthContextProvider>
+  <AuthContextProvider>
+    <BrowserRouter>
+      <ToastContainer />
+      <App />
+    </BrowserRouter>
+  </AuthContextProvider>
 
 )
